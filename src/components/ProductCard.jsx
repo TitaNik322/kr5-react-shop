@@ -3,7 +3,7 @@ import { Favorites } from "./Layout";
 import React from "react";
 import { Link } from "react-router-dom";
 import { asset, categories, money, price } from "../utils/shop";
-export default function ProductCard({ product: p, inCart, add }) {
+export default function ProductCard({ product: p, quantity, change }) {
   const { ids, toggle } = React.useContext(Favorites);
   const liked = ids.includes(p.id);
   return (
@@ -33,7 +33,7 @@ export default function ProductCard({ product: p, inCart, add }) {
             {p.discountPercent > 0 && <del>{money(p.price)}</del>}
             {money(price(p))}
           </strong>
-          <CartButton product={p} inCart={inCart} add={add} />
+          <CartButton product={p} quantity={quantity} change={change} />
         </div>
       </div>
     </article>

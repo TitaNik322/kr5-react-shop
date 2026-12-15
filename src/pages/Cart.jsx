@@ -1,3 +1,4 @@
+import Quantity from "../components/Quantity";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import DataView from "../components/DataView";
@@ -29,23 +30,7 @@ export default function Cart({ cart, change }) {
               {items.map((p) => (
                 <div className="row" key={p.id}>
                   <Link to={"/catalog/" + p.id}>{p.title}</Link>
-                  <div>
-                    <button
-                      aria-label={"Уменьшить " + p.title}
-                      disabled={cart[p.id] <= 1}
-                      onClick={() => change(p.id, -1)}
-                    >
-                      −
-                    </button>{" "}
-                    {cart[p.id]}{" "}
-                    <button
-                      aria-label={"Увеличить " + p.title}
-                      disabled={cart[p.id] >= 99}
-                      onClick={() => change(p.id, 1)}
-                    >
-                      +
-                    </button>
-                  </div>
+                  <Quantity product={p} quantity={cart[p.id]} change={change} />
                   <strong>{money(price(p) * cart[p.id])}</strong>
                   <button onClick={() => change(p.id, -99)}>Удалить</button>
                 </div>

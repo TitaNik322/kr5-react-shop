@@ -28,17 +28,13 @@ function App() {
       return next;
     });
   }
-  function add(product) {
-    if (!product.isAvailable) return;
-    setCart((old) => old[product.id] ? old : { ...old, [product.id]: 1 });
-  }
   return (
     <Layout count={Object.values(cart).reduce((a, b) => a + b, 0)}>
       <Routes>
         <Route path="/guide" element={<Guide />} />
-        <Route path="/" element={<Home cart={cart} add={add} />} />
-        <Route path="/catalog" element={<Catalog cart={cart} add={add} />} />
-        <Route path="/catalog/:productId" element={<Product cart={cart} add={add} />} />
+        <Route path="/" element={<Home cart={cart} change={change} />} />
+        <Route path="/catalog" element={<Catalog cart={cart} change={change} />} />
+        <Route path="/catalog/:productId" element={<Product cart={cart} change={change} />} />
         <Route path="/cart" element={<Cart cart={cart} change={change} />} />
         <Route path="/order" element={<Order />} />
         <Route
