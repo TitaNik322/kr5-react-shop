@@ -521,12 +521,12 @@ button.in-cart {
   padding-inline: 12px;
 }
 .quantity {
-  border: 1px solid #a9b3a7;
-  border-radius: 9px;
+  gap: 3px;
 }
 .quantity button {
-  width: 42px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
   padding: 0;
   font-size: 1rem;
 }
