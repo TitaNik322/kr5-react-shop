@@ -1,14 +1,21 @@
+import { Favorites } from "../components/Layout";
+import { Link, useSearchParams } from "react-router-dom";
 import React, { useState } from "react";
 import DataView from "../components/DataView";
 import ProductCard from "../components/ProductCard";
 import { categories, price } from "../utils/shop";
 export default function Catalog({ add }) {
+  const [params] = useSearchParams();
+  const favorites = params.get("favorites") === "1";
+  const { ids } = React.useContext(Favorites);
+  const [available, setAvailable] = useState(false);
   const [query, setQuery] = useState(""),
     [category, setCategory] = useState(""),
     [sort, setSort] = useState("");
   return (
     <>
-      <h1>Каталог клавиатур</h1>
+      <h1>{favorites ? "Избранное" : "Каталог клавиатур"}</h1>
+      {favorites && <Link to="/catalog">Весь каталог</Link>}
       <div className="filters">
         <label>
           Название
@@ -41,11 +48,31 @@ export default function Catalog({ add }) {
             <option value="title">По названию</option>
           </select>
         </label>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={available}
+            onChange={(e) => setAvailable(e.target.checked)}
+          />{" "}
+          Только в наличии
+        </label>
+        <button
+          onClick={() => {
+            setQuery("");
+            setCategory("");
+            setSort("");
+            setAvailable(false);
+          }}
+        >
+          Сбросить
+        </button>
       </div>
       <DataView>
         {(products) => {
           const list = products.filter(
             (p) =>
+              (!favorites || ids.includes(p.id)) &&
+              (!available || p.isAvailable) &&
               p.title.toLowerCase().includes(query.trim().toLowerCase()) &&
               (!category || p.category === category),
           );
@@ -60,9 +87,11 @@ export default function Catalog({ add }) {
             </div>
           ) : (
             <p>
-              {products.length
-                ? "По вашему запросу ничего не найдено"
-                : "Каталог пока пуст"}
+              {favorites && !ids.length
+                ? "В избранном пока нет моделей"
+                : products.length
+                  ? "По вашему запросу ничего не найдено"
+                  : "Каталог пока пуст"}
             </p>
           );
         }}

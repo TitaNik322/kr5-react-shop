@@ -1,9 +1,20 @@
+import { Favorites } from "./Layout";
 import React from "react";
 import { Link } from "react-router-dom";
 import { asset, categories, money, price } from "../utils/shop";
 export default function ProductCard({ product: p, add }) {
+  const { ids, toggle } = React.useContext(Favorites);
+  const liked = ids.includes(p.id);
   return (
     <article>
+      <button
+        className="heart"
+        aria-label={"В избранное: " + p.title}
+        aria-pressed={liked}
+        onClick={() => toggle(p.id)}
+      >
+        {liked ? "♥" : "♡"}
+      </button>
       <Link to={"/catalog/" + p.id}>
         <img src={asset(p.image)} alt={p.title} />
       </Link>
@@ -16,12 +27,15 @@ export default function ProductCard({ product: p, add }) {
           <Link to={"/catalog/" + p.id}>{p.title}</Link>
         </h2>
         <p>{p.description}</p>
-        <footer>
-          <strong>{money(price(p))}</strong>
+        <div className="buy">
+          <strong>
+            {p.discountPercent > 0 && <del>{money(p.price)}</del>}
+            {money(price(p))}
+          </strong>
           <button disabled={!p.isAvailable} onClick={() => add(p.id)}>
             В корзину
           </button>
-        </footer>
+        </div>
       </div>
     </article>
   );
