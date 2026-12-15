@@ -439,7 +439,7 @@ del {
   background: #24332e;
   border-color: #60746a;
 }
-.dark :is(.btn, button:not(.heart, .menu), .brand span, .tools b) {
+.dark :is(.btn, button:not(.heart, .menu, .in-cart), .brand span, .tools b) {
   background: #355948;
   color: white;
 }
@@ -501,21 +501,8 @@ del {
   }
 }
 
-.cart-notice:not(:empty) {
-  position: fixed;
-  z-index: 10;
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 28px);
-  padding: 14px 20px;
-  background: #173e36;
-  color: #fff;
-  border: 1px solid #b8d0bd;
-  border-radius: 12px;
-  box-shadow: 0 5px 22px #10251e33;
-  text-align: center;
-  font-weight: 600;
-  pointer-events: none;
+button.in-cart {
+  background: #e9eddf;
+  color: #173e36;
+  box-shadow: inset 0 0 0 1px #65845c;
 }

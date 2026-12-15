@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import DataView from "../components/DataView";
 import ProductCard from "../components/ProductCard";
 import { categories, price } from "../utils/shop";
-export default function Catalog({ add }) {
+export default function Catalog({ cart, add }) {
   const [params] = useSearchParams();
   const favorites = params.get("favorites") === "1";
   const { ids } = React.useContext(Favorites);
@@ -82,7 +82,7 @@ export default function Catalog({ add }) {
           return list.length ? (
             <div className="grid">
               {list.map((p) => (
-                <ProductCard key={p.id} product={p} add={add} />
+                <ProductCard key={p.id} product={p} inCart={!!cart[p.id]} add={add} />
               ))}
             </div>
           ) : (

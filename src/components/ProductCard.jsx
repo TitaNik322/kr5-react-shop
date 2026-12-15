@@ -1,8 +1,9 @@
+import CartButton from "./CartButton";
 import { Favorites } from "./Layout";
 import React from "react";
 import { Link } from "react-router-dom";
 import { asset, categories, money, price } from "../utils/shop";
-export default function ProductCard({ product: p, add }) {
+export default function ProductCard({ product: p, inCart, add }) {
   const { ids, toggle } = React.useContext(Favorites);
   const liked = ids.includes(p.id);
   return (
@@ -32,9 +33,7 @@ export default function ProductCard({ product: p, add }) {
             {p.discountPercent > 0 && <del>{money(p.price)}</del>}
             {money(price(p))}
           </strong>
-          <button disabled={!p.isAvailable} onClick={() => add(p)}>
-            В корзину
-          </button>
+          <CartButton product={p} inCart={inCart} add={add} />
         </div>
       </div>
     </article>

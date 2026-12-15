@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import DataView from "../components/DataView";
 import ProductCard from "../components/ProductCard";
 import { asset } from "../utils/shop";
-export default function Home({ add }) {
+export default function Home({ cart, add }) {
   return (
     <>
       <section className="hero">
@@ -69,7 +69,7 @@ export default function Home({ add }) {
                 </p>
                 <div className="grid">
                   {products.slice(0, 3).map((p) => (
-                    <ProductCard key={p.id} product={p} add={add} />
+                    <ProductCard key={p.id} product={p} inCart={!!cart[p.id]} add={add} />
                   ))}
                 </div>
               </>

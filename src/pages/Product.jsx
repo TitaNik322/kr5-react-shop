@@ -1,8 +1,9 @@
+import CartButton from "../components/CartButton";
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import DataView from "../components/DataView";
 import { asset, categories, money, price } from "../utils/shop";
-export default function Product({ add }) {
+export default function Product({ cart, add }) {
   const { productId } = useParams();
   return (
     <>
@@ -31,9 +32,7 @@ export default function Product({ add }) {
                 </dl>
                 <h2>{money(price(p))}</h2>
                 <p>{p.isAvailable ? "В наличии" : "Нет в наличии"}</p>
-                <button disabled={!p.isAvailable} onClick={() => add(p)}>
-                  В корзину
-                </button>{" "}
+                <CartButton product={p} inCart={!!cart[p.id]} add={add} />{" "}
                 <Link to={"/order?product=" + p.id}>Оставить заявку</Link>
               </section>
             </div>
