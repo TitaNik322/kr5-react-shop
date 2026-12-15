@@ -500,3 +500,22 @@ del {
     display: block;
   }
 }
+
+.cart-notice:not(:empty) {
+  position: fixed;
+  z-index: 10;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 28px);
+  padding: 14px 20px;
+  background: #173e36;
+  color: #fff;
+  border: 1px solid #b8d0bd;
+  border-radius: 12px;
+  box-shadow: 0 5px 22px #10251e33;
+  text-align: center;
+  font-weight: 600;
+  pointer-events: none;
+}

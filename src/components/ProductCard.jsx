@@ -32,7 +32,7 @@ export default function ProductCard({ product: p, add }) {
             {p.discountPercent > 0 && <del>{money(p.price)}</del>}
             {money(price(p))}
           </strong>
-          <button disabled={!p.isAvailable} onClick={() => add(p.id)}>
+          <button disabled={!p.isAvailable} onClick={() => add(p)}>
             В корзину
           </button>
         </div>

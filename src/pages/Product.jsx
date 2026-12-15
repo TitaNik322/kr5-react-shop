@@ -31,7 +31,7 @@ export default function Product({ add }) {
                 </dl>
                 <h2>{money(price(p))}</h2>
                 <p>{p.isAvailable ? "В наличии" : "Нет в наличии"}</p>
-                <button disabled={!p.isAvailable} onClick={() => add(p.id)}>
+                <button disabled={!p.isAvailable} onClick={() => add(p)}>
                   В корзину
                 </button>{" "}
                 <Link to={"/order?product=" + p.id}>Оставить заявку</Link>
